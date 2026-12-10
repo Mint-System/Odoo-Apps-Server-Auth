@@ -1,0 +1,1 @@
+Exchange a Keycloak access token for an Odoo session.

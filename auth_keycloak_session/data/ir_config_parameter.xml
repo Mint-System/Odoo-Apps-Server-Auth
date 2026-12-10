@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- The issuer must match the token `iss`, which is the browser-facing URL. -->
+    <record id="param_issuer" model="ir.config_parameter">
+        <field name="key">auth_keycloak_session.issuer</field>
+        <field name="value">http://localhost:8080/realms/Customer</field>
+    </record>
+    <!-- Odoo fetches the keys inside the container, so it uses the network address. -->
+    <record id="param_jwks_url" model="ir.config_parameter">
+        <field name="key">auth_keycloak_session.jwks_url</field>
+        <field
+            name="value"
+        >http://keycloak:8080/realms/Customer/protocol/openid-connect/certs</field>
+    </record>
+    <record id="param_audience" model="ir.config_parameter">
+        <field name="key">auth_keycloak_session.audience</field>
+        <field name="value">ocad-app</field>
+    </record>
+    <record id="param_enabled" model="ir.config_parameter">
+        <field name="key">auth_keycloak_session.enabled</field>
+        <field name="value">True</field>
+    </record>
+</odoo>
